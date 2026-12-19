@@ -1,0 +1,666 @@
+{
+  "version": 1,
+  "count": 66,
+  "sources": [
+    {
+      "id": "fuji18",
+      "name": "河口湖 船津",
+      "group": "富士山",
+      "res": "2560x1440",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.517,
+      "lon": 138.757
+    },
+    {
+      "id": "fuji3",
+      "name": "河口湖 逆さ富士",
+      "group": "富士山",
+      "res": "1280x960",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.517,
+      "lon": 138.752
+    },
+    {
+      "id": "fuji25",
+      "name": "河口湖 勝山",
+      "group": "富士山",
+      "res": "3840x2160",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.507,
+      "lon": 138.745
+    },
+    {
+      "id": "fuji34",
+      "name": "河口湖 大石高台",
+      "group": "富士山",
+      "res": "3840x2080",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.523,
+      "lon": 138.762
+    },
+    {
+      "id": "fuji6",
+      "name": "河口湖北岸",
+      "group": "富士山",
+      "res": "2048x1536",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.53,
+      "lon": 138.76
+    },
+    {
+      "id": "fuji37",
+      "name": "河口湖 母の白滝",
+      "group": "富士山",
+      "res": "2560x1440",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.535,
+      "lon": 138.75
+    },
+    {
+      "id": "fuji1",
+      "name": "忍野八海",
+      "group": "富士山",
+      "res": "3840x2160",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.46,
+      "lon": 138.845
+    },
+    {
+      "id": "fuji30",
+      "name": "山中湖 高台パノラマ",
+      "group": "富士山",
+      "res": "1920x1080",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.41,
+      "lon": 138.87
+    },
+    {
+      "id": "fuji21",
+      "name": "富士山五合目",
+      "group": "富士山",
+      "res": "2048x1536",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.371,
+      "lon": 138.727
+    },
+    {
+      "id": "fuji8",
+      "name": "精進湖 子抱き富士",
+      "group": "富士山",
+      "res": "1280x960",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.545,
+      "lon": 138.588
+    },
+    {
+      "id": "fuji5",
+      "name": "本栖湖 千円札",
+      "group": "富士山",
+      "res": "1280x960",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.545,
+      "lon": 138.585
+    },
+    {
+      "id": "fuji11",
+      "name": "富士市茶畑（北斎凱風快晴）",
+      "group": "富士山",
+      "res": "1280x960",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.18,
+      "lon": 138.7
+    },
+    {
+      "id": "fuji36",
+      "name": "富士ヶ嶺ゴルフクラブ",
+      "group": "富士山",
+      "res": "2560x1920",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.42,
+      "lon": 138.56
+    },
+    {
+      "id": "fuji20",
+      "name": "河口湖 ハーブ庭園",
+      "group": "富士山",
+      "res": "1600x1200",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.505,
+      "lon": 138.77
+    },
+    {
+      "id": "fuji32",
+      "name": "道の駅かつやま",
+      "group": "富士山",
+      "res": "1280x1024",
+      "interval": 45,
+      "kind": "fujiyama",
+      "lat": 35.5,
+      "lon": 138.76
+    },
+    {
+      "id": "fuji16",
+      "name": "忍野八海 高画質",
+      "group": "富士山",
+      "res": "6000x4000",
+      "interval": 90,
+      "kind": "fujiyama",
+      "lat": 35.46,
+      "lon": 138.845
+    },
+    {
+      "id": "wn_7CDDE907A4AB",
+      "name": "三島市 富士山",
+      "group": "富士山",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.118,
+      "lon": 138.918
+    },
+    {
+      "id": "wn_7CDDE905CDB2",
+      "name": "函南 富士山",
+      "group": "富士山",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.089,
+      "lon": 138.954
+    },
+    {
+      "id": "wn_7CDDE905CC56",
+      "name": "富士宮市 淀師",
+      "group": "富士山",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.24,
+      "lon": 138.62
+    },
+    {
+      "id": "wn_7CDDE908B7B4",
+      "name": "新宿区 西新宿",
+      "group": "东京",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.693,
+      "lon": 139.692
+    },
+    {
+      "id": "wn_7CDDE907C529",
+      "name": "渋谷区",
+      "group": "东京",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.664,
+      "lon": 139.698
+    },
+    {
+      "id": "wn_7CDDE906B8B7",
+      "name": "港区 港南",
+      "group": "东京",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.63,
+      "lon": 139.74
+    },
+    {
+      "id": "wn_7CDDE9068C73",
+      "name": "练马区 富士山方向",
+      "group": "东京",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.743,
+      "lon": 139.595
+    },
+    {
+      "id": "wn_410000116",
+      "name": "东京塔",
+      "group": "东京",
+      "res": "",
+      "interval": 60,
+      "kind": "wn_page",
+      "lat": 35.658,
+      "lon": 139.745
+    },
+    {
+      "id": "wn_410001395",
+      "name": "新宿高层楼群",
+      "group": "东京",
+      "res": "",
+      "interval": 60,
+      "kind": "wn_page",
+      "lat": 35.689,
+      "lon": 139.692
+    },
+    {
+      "id": "wn_7CDDE906798B",
+      "name": "横滨 元町",
+      "group": "横滨・镰仓",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.442,
+      "lon": 139.65
+    },
+    {
+      "id": "wn_7CDDE9068D41",
+      "name": "横滨市中区 住吉町",
+      "group": "横滨・镰仓",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.44,
+      "lon": 139.64
+    },
+    {
+      "id": "wn_7CDDE90683CB",
+      "name": "镰仓市 西御门",
+      "group": "横滨・镰仓",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.32,
+      "lon": 139.56
+    },
+    {
+      "id": "wn_410004319",
+      "name": "横滨市中区",
+      "group": "横滨・镰仓",
+      "res": "",
+      "interval": 60,
+      "kind": "wn_page",
+      "lat": 35.444,
+      "lon": 139.642
+    },
+    {
+      "id": "wn_7CDDE9068113",
+      "name": "京都市右京区",
+      "group": "京都・大阪",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.01,
+      "lon": 135.72
+    },
+    {
+      "id": "kyoto_arashiyama",
+      "name": "京都 岚山渡月桥",
+      "group": "京都・大阪",
+      "res": "1920x1080",
+      "interval": 120,
+      "kind": "direct",
+      "lat": 35.013,
+      "lon": 135.677
+    },
+    {
+      "id": "kyoto_arashiyama2",
+      "name": "京都 岚山渡月桥（右岸）",
+      "group": "京都・大阪",
+      "res": "1920x1080",
+      "interval": 120,
+      "kind": "direct",
+      "lat": 35.013,
+      "lon": 135.677
+    },
+    {
+      "id": "kyoto_daimonji",
+      "name": "京都 大文字山",
+      "group": "京都・大阪",
+      "res": "640x480",
+      "interval": 20,
+      "kind": "direct",
+      "lat": 35.02,
+      "lon": 135.79
+    },
+    {
+      "id": "wn_7CDDE9068718",
+      "name": "大阪市北区",
+      "group": "京都・大阪",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 34.7,
+      "lon": 135.5
+    },
+    {
+      "id": "wn_7CDDE906BBEF",
+      "name": "名古屋市中村区",
+      "group": "其他城市",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.17,
+      "lon": 136.88
+    },
+    {
+      "id": "wn_7CDDE905CEA4",
+      "name": "福冈市博多区 机场前",
+      "group": "其他城市",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 33.59,
+      "lon": 130.42
+    },
+    {
+      "id": "wn_7CDDE906F45D",
+      "name": "函馆市汤川地区",
+      "group": "其他城市",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 41.77,
+      "lon": 140.79
+    },
+    {
+      "id": "wn_7CDDE908DBC7",
+      "name": "热海市 泉",
+      "group": "其他城市",
+      "res": "",
+      "interval": 45,
+      "kind": "wn_ts",
+      "lat": 35.095,
+      "lon": 139.07
+    },
+    {
+      "id": "sapporo_hbc",
+      "name": "札幌 市区（HBC）",
+      "group": "其他城市",
+      "res": "1280x720",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 43.06,
+      "lon": 141.35
+    },
+    {
+      "id": "sapporo_stv",
+      "name": "JR札幌站（STV）",
+      "group": "其他城市",
+      "res": "960x540",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 43.068,
+      "lon": 141.351
+    },
+    {
+      "id": "tfl_towerbridge",
+      "name": "伦敦 塔桥",
+      "group": "伦敦",
+      "res": "352x288",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 51.508,
+      "lon": -0.076
+    },
+    {
+      "id": "tfl_piccadilly",
+      "name": "伦敦 皮卡迪利圆环",
+      "group": "伦敦",
+      "res": "352x288",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 51.51,
+      "lon": -0.134
+    },
+    {
+      "id": "tfl_trafalgar",
+      "name": "伦敦 特拉法加广场",
+      "group": "伦敦",
+      "res": "352x288",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 51.508,
+      "lon": -0.128
+    },
+    {
+      "id": "tfl_westminster",
+      "name": "伦敦 威斯敏斯特",
+      "group": "伦敦",
+      "res": "352x288",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 51.5,
+      "lon": -0.125
+    },
+    {
+      "id": "tfl_hydecorner",
+      "name": "伦敦 海德公园角",
+      "group": "伦敦",
+      "res": "352x288",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 51.503,
+      "lon": -0.153
+    },
+    {
+      "id": "pm_nordkapp",
+      "name": "挪威 北角",
+      "group": "欧洲",
+      "res": "1200x630",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 71.171,
+      "lon": 25.785
+    },
+    {
+      "id": "pm_zugspitze",
+      "name": "德国 楚格峰",
+      "group": "欧洲",
+      "res": "1200x630",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 47.421,
+      "lon": 10.985
+    },
+    {
+      "id": "pm_kitzbuehel",
+      "name": "奥地利 基茨比厄尔 哈嫩卡姆",
+      "group": "欧洲",
+      "res": "1200x630",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 47.446,
+      "lon": 12.392
+    },
+    {
+      "id": "pm_cortina",
+      "name": "意大利 科尔蒂纳 五塔峰",
+      "group": "欧洲",
+      "res": "1200x630",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 46.518,
+      "lon": 12.055
+    },
+    {
+      "id": "pm_grossarl",
+      "name": "奥地利 格罗萨尔 基瑟尔缆车",
+      "group": "欧洲",
+      "res": "1200x630",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 47.238,
+      "lon": 13.2
+    },
+    {
+      "id": "pm_angra",
+      "name": "葡萄牙 亚速尔 英雄港",
+      "group": "欧洲",
+      "res": "1200x630",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 38.655,
+      "lon": -27.22
+    },
+    {
+      "id": "nps_yell_mammoth",
+      "name": "黄石 猛犸温泉",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 44.977,
+      "lon": -110.703
+    },
+    {
+      "id": "nps_yell_east",
+      "name": "黄石 东入口",
+      "group": "美国・加拿大",
+      "res": "1280x720",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 44.488,
+      "lon": -110.003
+    },
+    {
+      "id": "nps_glac_mcdonald",
+      "name": "冰川国家公园 麦当劳湖",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 48.617,
+      "lon": -113.878
+    },
+    {
+      "id": "nps_glac_apgar",
+      "name": "冰川国家公园 阿普加观景台",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 48.605,
+      "lon": -114.065
+    },
+    {
+      "id": "nps_romo_longs",
+      "name": "落基山 朗斯峰",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 40.255,
+      "lon": -105.616
+    },
+    {
+      "id": "nps_mora_rainier",
+      "name": "雷尼尔山",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 46.852,
+      "lon": -121.76
+    },
+    {
+      "id": "nps_hale_crater",
+      "name": "夏威夷 哈雷阿卡拉火山口",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 20.71,
+      "lon": -156.253
+    },
+    {
+      "id": "acad_jordanpond",
+      "name": "阿卡迪亚 乔丹池塘",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 44.32,
+      "lon": -68.24
+    },
+    {
+      "id": "yose_sentinel",
+      "name": "优胜美地 哨兵桥",
+      "group": "美国・加拿大",
+      "res": "2688x1520",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 37.745,
+      "lon": -119.593
+    },
+    {
+      "id": "yose_yosfalls",
+      "name": "优胜美地 优胜美地瀑布",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 90,
+      "kind": "direct",
+      "lat": 37.748,
+      "lon": -119.597
+    },
+    {
+      "id": "jh_base",
+      "name": "杰克逊霍尔 山脚",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 43.587,
+      "lon": -110.827
+    },
+    {
+      "id": "jh_cody",
+      "name": "杰克逊霍尔 科迪碗",
+      "group": "美国・加拿大",
+      "res": "1920x1080",
+      "interval": 60,
+      "kind": "direct",
+      "lat": 43.587,
+      "lon": -110.827
+    },
+    {
+      "id": "dbc_whistler",
+      "name": "加拿大 惠斯勒村",
+      "group": "美国・加拿大",
+      "res": "720x498",
+      "interval": 120,
+      "kind": "direct",
+      "lat": 50.116,
+      "lon": -122.959
+    },
+    {
+      "id": "dbc_louise",
+      "name": "加拿大 路易斯湖",
+      "group": "美国・加拿大",
+      "res": "704x498",
+      "interval": 120,
+      "kind": "direct",
+      "lat": 51.431,
+      "lon": -116.185
+    },
+    {
+      "id": "dbc_golden",
+      "name": "加拿大 戈尔登",
+      "group": "美国・加拿大",
+      "res": "800x468",
+      "interval": 120,
+      "kind": "direct",
+      "lat": 51.307,
+      "lon": -116.966
+    }
+  ]
+}

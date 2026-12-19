@@ -1,0 +1,11 @@
+{
+  "plugins": [
+    {"id": "camera", "name": "摄像头", "group": "背景源", "description": "全球免费摄像头快照", "builtin": true},
+    {"id": "picture", "name": "图片", "group": "背景源", "description": "导入自己的图片", "builtin": true},
+    {"id": "video", "name": "视频", "group": "背景源", "description": "静音循环播放视频", "builtin": true},
+    {"id": "weather", "name": "天气", "group": "信息", "description": "本地与直播地天气", "builtin": true},
+    {"id": "calendar", "name": "日历", "group": "信息", "description": "实时日历", "builtin": true},
+    {"id": "quote", "name": "每日诗句", "group": "信息", "description": "诗句/优句，内置库+API", "builtin": true},
+    {"id": "text", "name": "文字", "group": "信息", "description": "自定义文字", "builtin": true}
+  ]
+}
