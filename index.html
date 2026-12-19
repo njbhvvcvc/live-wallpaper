@@ -49,13 +49,14 @@
 
   <div class="card">
     <h2>订阅源更新（无需重装软件）</h2>
-    <p>直播源清单与软件版本都放在这个网页上，软件启动时自动检查：</p>
+    <p>直播源清单、软件版本与插件目录都放在这个网页上，软件启动时自动检查：</p>
     <table>
       <tr><th>用途</th><th>文件</th></tr>
       <tr><td>新增/删除/改名地点</td><td><a href="config/sources.json">config/sources.json</a></td></tr>
       <tr><td>软件版本与下载地址</td><td><a href="config/version.json">config/version.json</a></td></tr>
+      <tr><td>插件市场目录（按需下载插件）</td><td><a href="config/plugins.json">config/plugins.json</a></td></tr>
     </table>
-    <p class="ok">提交新的源清单后，用户无需更新 exe：软件下次启动自动下载新地点预览并出现在列表里。</p>
+    <p class="ok">提交新的源清单后，用户无需更新 exe：软件下次启动自动下载新地点预览并出现在列表里。新增插件也只需在 <code>config/plugins/</code> 放文件并在目录里登记。</p>
   </div>
 
   <div class="card">
@@ -73,12 +74,28 @@
     <button class="btn ghost" onclick="copyPrompt()">复制提示词</button>
   </div>
 
+  <div class="card">
+    <h2>给 AI 的插件规范（新增画布图层）</h2>
+    <p>插件 = 画布里的一个图层（单个 <code>.py</code> 文件）。放到 <code>config/plugins/</code> 并在 <code>config/plugins.json</code> 登记，用户在「插件市场」点下载即可用，无需改软件。完整版见 <a href="docs/PLUGIN_SPEC.md">docs/PLUGIN_SPEC.md</a>，示例见 <a href="config/plugins/clock.py">config/plugins/clock.py</a>（时钟，20 种风格）。</p>
+    <h3>简而言之</h3>
+    <p>导出 <code>PLUGIN</code> 字典 + <code>PluginClass</code> 类；<code>render(layer, size, config)</code> 返回尺寸为 <code>size</code> 的 RGBA 图；用 <code>kawaii as K</code> 的 <code>widget_card / font / draw_text / scale_k</code>；<code>settings_schema()</code> 声明可调设置；20 种肉眼可辨风格；只依赖 PIL / kawaii / plugin_core / 标准库，不要 numpy，<code>render()</code> 里不联网。</p>
+    <h3>提交前验证</h3>
+    <p>① 用 <code>plugin_core.PluginManager(ctx).load_file(path)</code> 能加载；② 20 种风格都能渲染且 <code>ERROR_LOG</code> 无报错；③ 不同图层尺寸下文字不溢出；④ 没有第三方依赖。</p>
+    <h3>给 AI 的提示词模板</h3>
+    <pre id="prompt2">请为 live-wallpaper 项目写一个新插件（画布图层），id 用英文小写加下划线。
+按 docs/PLUGIN_SPEC.md 的单文件规范实现：导出 PLUGIN 字典和 PluginClass，render(layer, size, config) 返回 RGBA 图，
+提供 20 种肉眼可辨的风格，settings_schema() 声明可调设置，字号随图层尺寸缩放。
+只使用 PIL / kawaii / plugin_core / 标准库（不要 numpy，render 里不要联网）。
+把文件放到 config/plugins/&lt;id&gt;.py，并在 config/plugins.json 里登记。</pre>
+    <button class="btn ghost" onclick="copyPrompt('prompt2')">复制提示词</button>
+  </div>
+
   <footer>实时壁纸 · 免费公开源聚合 · 数据来自各摄像头站点的公开快照</footer>
 </div>
 <script>
 const groups = ["富士山","东京","横滨・镰仓","京都・大阪","其他城市","伦敦","欧洲","美国・加拿大"];
 document.getElementById('groups').innerHTML = groups.map(g=>`<span class="tag">${g}</span>`).join('');
-function copyPrompt(){const t=document.getElementById('prompt').textContent;navigator.clipboard.writeText(t).then(()=>alert('已复制提示词'));}
+function copyPrompt(id){const t=document.getElementById(id||'prompt').textContent;navigator.clipboard.writeText(t).then(()=>alert('已复制提示词'));}
 fetch('config/sources.json').then(r=>r.json()).then(d=>{
   const set=new Set(d.sources.map(s=>s.group));
   document.getElementById('groups').innerHTML=[...set].map(g=>`<span class="tag">${g}</span>`).join('');

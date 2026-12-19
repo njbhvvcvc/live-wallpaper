@@ -1,21 +1,25 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "released": "2026-12-19",
   "name": "实时壁纸",
   "exe": "LiveWallpaper.exe",
   "download": "https://github.com/njbhvvcvc/live-wallpaper/releases/latest/download/LiveWallpaper.exe",
-  "sha256": "83a1dee9b863aafea92c7db7f0e18478d2570d3a1e936612b14eeee3c2ba8847",
-  "size_mb": 24.5,
+  "sha256": "267a329cc14d3c576139b0db47a78cfab25b5c9578e485afaf9fe62b3e72d375",
+  "size_mb": 24.7,
   "changelog": [
-    "插件化自由画布：7 个插件 × 20 种风格，拖拽/缩放/磁力吸附",
-    "按小时时段编排图层组合",
-    "导入本地图片/视频（视频静音循环）",
-    "插件市场：按需下载",
-    "日历 / 每日诗句 / 每日优句（内置库+联网API）",
-    "软件更新 + 订阅源更新接口"
+    "画布逻辑重写：摄像头成为真正的图层（跟随当前地点 / 固定地点，可多路同屏）",
+    "图层按 z 正确叠加，半透明 / 圆角 / 毛玻璃按真实 alpha 合成",
+    "保存即生效：编辑器每次改动自动保存并立即重合成壁纸；首次保存自动开启画布模式",
+    "按小时时段（支持跨午夜 22–6）：到整点自动切换该时段生效的图层组合",
+    "旧版 v1 布局自动备份为 user/layout.v1.bak.json 并换成新默认布局",
+    "7 个内置插件 × 20 种风格；视频图层用 mpv 嵌入桌面图标层下方静音循环",
+    "画布编辑器：拖拽 / 八向缩放（Shift 等比）/ 磁力吸附参考线 / 撤销重做 / 整点预览",
+    "主面板与托盘界面重做（Material 3 风格），本地城市支持中 / 英 / 日文搜索",
+    "插件市场新增示例插件「时钟」（20 种风格），按需下载"
   ],
   "subscription": {
     "sources": "https://njbhvvcvc.github.io/live-wallpaper/config/sources.json",
-    "version": "https://njbhvvcvc.github.io/live-wallpaper/config/version.json"
+    "version": "https://njbhvvcvc.github.io/live-wallpaper/config/version.json",
+    "plugins": "https://njbhvvcvc.github.io/live-wallpaper/config/plugins.json"
   }
 }
