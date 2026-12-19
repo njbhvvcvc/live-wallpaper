@@ -2,9 +2,9 @@
   "version": "1.1.0",
   "released": "2026-12-19",
   "name": "实时壁纸",
-  "exe": "实时壁纸.exe",
-  "download": "https://github.com/njbhvvcvc/live-wallpaper/releases/latest/download/实时壁纸.exe",
-  "sha256": "aea7c0204fa5055e1d2a598d043b15f3628b74f52aae082c9350594800f979db",
+  "exe": "LiveWallpaper.exe",
+  "download": "https://github.com/njbhvvcvc/live-wallpaper/releases/latest/download/LiveWallpaper.exe",
+  "sha256": "b955bb57a9d083e26e3ce161b661c362570cb50e24eb080acca2da6ba571e613",
   "size_mb": 24.5,
   "changelog": [
     "插件化自由画布：7 个插件 × 20 种风格，拖拽/缩放/磁力吸附",
