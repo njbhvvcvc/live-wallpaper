@@ -99,7 +99,7 @@ PluginClass = MyPlugin
    - `int` 数字（可带 `"min"` / `"max"`）
    - `file` 选文件（带 `"filetypes": [("说明", "*.png *.jpg")]`）
 7. **不要保存文件到插件目录**；要缓存就放 `self.ctx.user_dir`。
-8. **时效性插件（时钟 / 倒计时）**：覆盖 `tick_for(self, config, layer=None)`，返回 `"second"` 或 `"minute"`（`layer` 是当前图层，可以按风格 `layer.style` 决定，比如时钟的「无秒数」风格只要 `"minute"`）；主程序和编辑器会按这个频率重新合成（画布缓存会自动按秒/分钟分桶失效，每秒刷新时壁纸用不广播的方式静默更新，并贴着整秒触发）。`render()` 里直接用 `datetime.datetime.now()` 取当前时间即可。不覆盖的话，插件只会在每次抓到新画面时刷新——时钟就会停在旧时刻。
+8. **时效性插件（时钟 / 倒计时 / 每日诗句）**：覆盖 `tick_for(self, config, layer=None)`，返回 `"second"` 或 `"minute"`（`layer` 是当前图层，可以按风格 `layer.style` 决定，比如时钟的「无秒数」风格只要 `"minute"`）；主程序和编辑器会按这个频率重新合成（画布缓存会自动按秒/分钟分桶失效，每秒刷新时壁纸用不广播的方式静默更新，并贴着整秒触发）。`render()` 里直接用 `datetime.datetime.now()` 取当前时间即可。不覆盖的话，插件只会在每次抓到新画面时刷新——时钟就会停在旧时刻。内置的「每日诗句」插件就是返回 `"minute"` 的例子：每分钟检查一次是否过了用户设置的每日刷新时间（`refresh_time`），到点自动换内容。
 9. **`layer` 可用字段**：`layer.style`、`layer._draft`（拖动中为 True，可返回更快的近似图）、`layer._backdrop`（下方画面，PIL RGB 或 None）、`layer.name`。
 10. **`ctx`（`self.ctx`）可用接口**：
    - `ctx.current_source_id` — 当前壁纸地点 id

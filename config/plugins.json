@@ -6,7 +6,7 @@
     {"id": "video", "name": "视频", "group": "背景源", "description": "静音循环播放视频", "builtin": true},
     {"id": "weather", "name": "天气", "group": "信息", "description": "本地与直播地天气", "builtin": true},
     {"id": "calendar", "name": "日历", "group": "信息", "description": "实时日历（农历 / 干支 / 节气）", "builtin": true},
-    {"id": "quote", "name": "每日诗句", "group": "信息", "description": "诗句/优句，内置库+API", "builtin": true},
+    {"id": "quote", "name": "每日诗句", "group": "信息", "description": "诗句/优句，内置库+API，可设每日刷新时间", "builtin": true},
     {"id": "text", "name": "文字", "group": "信息", "description": "自定义文字", "builtin": true},
     {"id": "clock", "name": "时钟", "group": "信息", "description": "数字时钟（时:分:秒 + 日期）", "file": "clock.py", "version": "2.0", "url": "https://njbhvvcvc.github.io/live-wallpaper/config/plugins/clock.py"},
     {"id": "countdown", "name": "倒计时", "group": "信息", "description": "距离目标日期还有多久（支持已过去）", "file": "countdown.py", "version": "2.0", "url": "https://njbhvvcvc.github.io/live-wallpaper/config/plugins/countdown.py"}
