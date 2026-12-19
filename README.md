@@ -21,7 +21,8 @@
 - 按小时时间段设置每个图层的生效时段（如 6-9 点富士山、9-18 点东京、18-24 点本地图片），到整点自动切换
 - 编辑器里每次改动自动保存并立即重合成壁纸（首次保存会自动开启画布模式）
 - 导入自己的图片/视频（视频用 mpv 嵌入桌面图标层下方静音循环播放，需随附 `bin/mpv.exe`）
-- 插件市场：按需下载更多插件（含示例插件「时钟」，20 种风格）
+- 插件市场：按需下载更多插件（「时钟」「倒计时」，各 20 种风格），可删除、有新版本时一键更新
+- 倒计时 / 时钟这类插件会定时刷新（按分钟或精确到秒），壁纸上的时间不会停在旧时刻
 
 > 旧版（v1）布局文件首次运行会自动备份为 `user/layout.v1.bak.json`，并换成新的默认布局（当前地点铺满 + 右上角天气）。
 
@@ -50,4 +51,4 @@ https://njbhvvcvc.github.io/live-wallpaper/ （发布页 + 给 AI 的源接入�
 ## 给 AI / 维护者
 
 - 新增直播源：网页「源接入规范」章节，或 [docs/SOURCE_SPEC.md](docs/SOURCE_SPEC.md)
-- 新增插件：网页「插件规范」章节，或 [docs/PLUGIN_SPEC.md](docs/PLUGIN_SPEC.md)（示例见 `config/plugins/clock.py`）
+- 新增插件：网页「插件规范」章节，或 [docs/PLUGIN_SPEC.md](docs/PLUGIN_SPEC.md)（示例见 `config/plugins/clock.py`、`config/plugins/countdown.py`）

@@ -2,7 +2,7 @@
 
 插件是画布里的一个图层。新增插件 = 在 `config/plugins/` 放一个 `.py` 文件 + 在 `config/plugins.json` 加一条目录记录，**无需改软件、无需重新打包 exe**。用户在「画布编辑器 → 插件市场」点下载即可出现在「添加图层」里。
 
-示例插件：[`config/plugins/clock.py`](plugins/clock.py)（时钟，20 种风格）。
+示例插件：[`config/plugins/clock.py`](plugins/clock.py)（时钟，20 种风格）、[`config/plugins/countdown.py`](plugins/countdown.py)（倒计时，带 `tick_for` 定时刷新）。
 
 ## 文件结构
 
@@ -29,6 +29,9 @@ class MyPlugin(Plugin):
 
     def settings_schema(self):
         return [{"key": "text", "label": "内容", "type": "text"}]
+
+    def tick_for(self, config, layer=None):
+        return None            # 需要每秒/每分钟刷新就返回 "second" / "minute"（倒计时、时钟）
 
     def render(self, layer, size, config):
         w, h = size
@@ -58,8 +61,9 @@ PluginClass = MyPlugin
    - `int` 数字（可带 `"min"` / `"max"`）
    - `file` 选文件（带 `"filetypes": [("说明", "*.png *.jpg")]`）
 7. **不要保存文件到插件目录**；要缓存就放 `self.ctx.user_dir`。
-8. **`layer` 可用字段**：`layer.style`、`layer._draft`（拖动中为 True，可返回更快的近似图）、`layer._backdrop`、`layer.name`。
-9. **`ctx`（`self.ctx`）可用接口**：
+8. **时效性插件（时钟 / 倒计时）**：覆盖 `tick_for(self, config, layer=None)`，返回 `"second"` 或 `"minute"`（`layer` 是当前图层，可以按风格 `layer.style` 决定，比如时钟的「无秒数」风格只要 `"minute"`）；主程序和编辑器会按这个频率重新合成（画布缓存会自动按秒/分钟分桶失效，每秒刷新时壁纸用不广播的方式静默更新）。`render()` 里直接用 `datetime.datetime.now()` 取当前时间即可。不覆盖的话，插件只会在每次抓到新画面时刷新——时钟就会停在旧时刻。
+9. **`layer` 可用字段**：`layer.style`、`layer._draft`（拖动中为 True，可返回更快的近似图）、`layer._backdrop`、`layer.name`。
+10. **`ctx`（`self.ctx`）可用接口**：
    - `ctx.current_source_id` — 当前壁纸地点 id
    - `ctx.get_frame_image(sid)` — 取某地点的全屏画面（PIL RGB），没有则返回 None 并自动后台去取
    - `ctx.request_frame(sid)` — 主动登记一个额外摄像头地点（主程序每 60 秒后台刷新）
@@ -81,8 +85,8 @@ PluginClass = MyPlugin
 }
 ```
 
-- `builtin: true` 的是软件内置插件，不用列 `url`；用户已装的内置插件在列表里显示「内置」。
-- 非内置插件必须有 `file`（或 `url`），软件会下载到 `user/plugins/<id>.py`。
+- `builtin: true` 的是软件内置插件，不用列 `url`；用户已装的内置插件在列表里显示「内置」，不能删除。
+- 非内置插件必须有 `file`（或 `url`），软件会下载到 `user/plugins/<id>.py`；用户在「插件市场」里也可以删除已安装的插件（文件被删、图层保留为占位，重新下载即恢复）。
 - `id` 不能和内置插件（camera / picture / video / weather / calendar / quote / text）重名。
 
 ## 验证清单（提交前必做）

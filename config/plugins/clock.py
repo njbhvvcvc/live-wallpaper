@@ -43,7 +43,7 @@ class ClockPlugin(Plugin):
     id = "clock"
     name = "时钟"
     group = "信息"
-    version = "1.0"
+    version = "1.1"
     description = "数字时钟（时:分:秒 + 日期）"
     icon = "clock"
     styles = STYLES
@@ -57,6 +57,11 @@ class ClockPlugin(Plugin):
     def settings_schema(self):
         return [{"key": "seconds", "label": "显示秒", "type": "bool"},
                 {"key": "date", "label": "显示日期", "type": "bool"}]
+
+    def tick_for(self, config, layer=None):
+        # 显示秒的风格每秒刷新，其余每分钟（否则壁纸上的时间会停在 上一次抓图 的时刻）
+        spec = SPECS[min(max(int(getattr(layer, "style", 0) or 0), 0), len(SPECS) - 1)]
+        return "second" if (config.get("seconds", True) and spec["sec"]) else "minute"
 
     def render(self, layer, size, config):
         w, h = size
@@ -128,7 +133,7 @@ class ClockPlugin(Plugin):
         return card
 
 
-PLUGIN = {"id": "clock", "name": "时钟", "group": "信息", "version": "1.0",
+PLUGIN = {"id": "clock", "name": "时钟", "group": "信息", "version": "1.1",
           "description": "数字时钟（时:分:秒 + 日期）", "icon": "clock", "styles": STYLES,
           "default_size": [360, 150], "backdrop_styles": [15]}
 PluginClass = ClockPlugin

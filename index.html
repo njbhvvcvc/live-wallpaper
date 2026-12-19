@@ -76,7 +76,7 @@
 
   <div class="card">
     <h2>给 AI 的插件规范（新增画布图层）</h2>
-    <p>插件 = 画布里的一个图层（单个 <code>.py</code> 文件）。放到 <code>config/plugins/</code> 并在 <code>config/plugins.json</code> 登记，用户在「插件市场」点下载即可用，无需改软件。完整版见 <a href="docs/PLUGIN_SPEC.md">docs/PLUGIN_SPEC.md</a>，示例见 <a href="config/plugins/clock.py">config/plugins/clock.py</a>（时钟，20 种风格）。</p>
+    <p>插件 = 画布里的一个图层（单个 <code>.py</code> 文件）。放到 <code>config/plugins/</code> 并在 <code>config/plugins.json</code> 登记，用户在「插件市场」点下载即可用，无需改软件。完整版见 <a href="docs/PLUGIN_SPEC.md">docs/PLUGIN_SPEC.md</a>，示例见 <a href="config/plugins/clock.py">config/plugins/clock.py</a>（时钟）和 <a href="config/plugins/countdown.py">config/plugins/countdown.py</a>（倒计时，带定时刷新）。</p>
     <h3>简而言之</h3>
     <p>导出 <code>PLUGIN</code> 字典 + <code>PluginClass</code> 类；<code>render(layer, size, config)</code> 返回尺寸为 <code>size</code> 的 RGBA 图；用 <code>kawaii as K</code> 的 <code>widget_card / font / draw_text / scale_k</code>；<code>settings_schema()</code> 声明可调设置；20 种肉眼可辨风格；只依赖 PIL / kawaii / plugin_core / 标准库，不要 numpy，<code>render()</code> 里不联网。</p>
     <h3>提交前验证</h3>
