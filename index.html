@@ -4,102 +4,525 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>实时壁纸 · Live Wallpaper</title>
+<meta name="description" content="把全球 66 个免费直播摄像头做成你的 Windows 桌面壁纸：自由画布、半透明 / 简笔画小组件、插件市场、按小时切换时段。单文件 exe，免费开源。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23637DFF'/%3E%3Cstop offset='1' stop-color='%233B4FD8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='240' height='240' rx='60' fill='url(%23g)'/%3E%3Cpath d='M36 196 L118 74 L166 142 L186 114 L226 196 Z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-  :root{--bg:#F3F5F9;--surface:#fff;--primary:#4F6BED;--deep:#3B4FD8;--ink:#1F2430;--muted:#6B7385;--line:#E0E5EE;--chip:#E8EDFF}
-  *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei UI","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 80px}
-  header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-  .logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(160deg,#637DFF,#3B4FD8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700;box-shadow:0 6px 18px rgba(79,107,237,.28)}
-  h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:14px;margin-top:2px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(30,40,70,.04)}
-  h2{font-size:17px;margin:0 0 12px;color:var(--ink)}h3{font-size:14px;margin:18px 0 8px;color:var(--deep)}
-  .btn{display:inline-block;background:var(--primary);color:#fff;text-decoration:none;padding:11px 22px;border-radius:10px;font-weight:600;font-size:14px}
-  .btn:hover{background:var(--deep)}.btn.ghost{background:var(--chip);color:var(--deep)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px}
-  .tag{background:var(--chip);color:var(--deep);border-radius:999px;padding:5px 12px;font-size:12px;display:inline-block;margin:3px}
-  code{background:#EEF1F7;border-radius:5px;padding:1px 6px;font-size:13px;color:#B0365A}
-  pre{background:#1F2430;color:#E8EDFF;border-radius:12px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.55}
-  table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}th{color:var(--muted);font-weight:600}
-  .note{background:#FFF8E6;border:1px solid #FFE2A8;border-radius:10px;padding:12px 14px;font-size:13px;color:#8A6A20}
-  .ok{background:#EAF7EF;border:1px solid #BFE6CC;border-radius:10px;padding:12px 14px;font-size:13px;color:#1E7A48}
-  a{color:var(--deep)}
-  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+  :root{
+    --bg:#F3F5F9; --surface:#FFFFFF; --surface-2:#E8EDFF; --surface-3:#EEF1F7;
+    --primary:#4F6BED; --primary-deep:#3B4FD8; --primary-soft:#637DFF;
+    --ink:#1F2430; --ink-2:#6B7385; --ink-3:#98A0B0; --line:#E0E5EE; --line-2:#C9CFDC;
+    --radius:20px; --radius-sm:14px; --shadow:0 2px 10px rgba(30,40,70,.05); --shadow-lg:0 24px 60px rgba(30,40,70,.16);
+    --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--primary-deep);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* 顶栏 */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(243,245,249,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .nav.scrolled{border-bottom-color:var(--line)}
+  .nav-in{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand svg{width:32px;height:32px;border-radius:9px;box-shadow:0 4px 12px rgba(79,107,237,.28)}
+  .nav-links{display:flex;gap:4px;margin-left:22px}
+  .nav-links a{color:var(--ink-2);font-size:14px;padding:7px 12px;border-radius:999px}
+  .nav-links a:hover{background:var(--surface-2);color:var(--primary-deep);text-decoration:none}
+  .nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+
+  /* 按钮 */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;line-height:1;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn.primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(79,107,237,.32)}
+  .btn.primary:hover{background:var(--primary-deep)}
+  .btn.tonal{background:var(--surface-2);color:var(--primary-deep)}
+  .btn.tonal:hover{background:#DCE4FF}
+  .btn.small{padding:9px 16px;font-size:13px}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* 首屏 */
+  .hero{padding:56px 0 28px;display:grid;grid-template-columns:1.02fr 1.1fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--primary-deep);background:var(--surface-2);padding:6px 14px;border-radius:999px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--primary)}
+  h1{font-size:44px;line-height:1.22;letter-spacing:-.5px;margin:18px 0 14px;font-weight:800}
+  h1 em{font-style:normal;color:var(--primary)}
+  .lead{font-size:17px;color:var(--ink-2);margin:0 0 26px;max-width:30em}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink-2);font-size:13px}
+  .meta span{display:inline-flex;align-items:center;gap:6px}
+  .meta svg{width:15px;height:15px;color:var(--primary)}
+  .hero-shot{position:relative}
+  .hero-shot .frame{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#0E1220;cursor:zoom-in}
+  .hero-shot .frame img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .hero-shot .cap{position:absolute;left:18px;bottom:18px;background:rgba(20,24,36,.62);color:#fff;font-size:12.5px;padding:7px 13px;border-radius:999px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
+  .float-card{position:absolute;right:-14px;top:-18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:12px 16px;font-size:13px;display:flex;align-items:center;gap:10px}
+  .float-card b{display:block;font-size:15px}
+  .float-card small{color:var(--ink-2)}
+  .float-card .ic{width:36px;height:36px;border-radius:11px;background:var(--surface-2);display:grid;place-items:center;color:var(--primary-deep)}
+
+  /* 区块 */
+  section{padding:56px 0 8px}
+  .sec-head{max-width:680px;margin-bottom:26px}
+  .sec-head .eyebrow{margin-bottom:12px}
+  h2{font-size:30px;line-height:1.3;letter-spacing:-.3px;margin:0 0 10px;font-weight:800}
+  .sec-head p{color:var(--ink-2);font-size:16px;margin:0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .feat{padding:24px}
+  .feat .ic{width:44px;height:44px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;color:var(--primary-deep);margin-bottom:14px}
+  .feat .ic svg{width:22px;height:22px}
+  .feat h3{font-size:17px;margin:0 0 6px}
+  .feat p{margin:0;color:var(--ink-2);font-size:14px}
+
+  /* 展示图 */
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0E1220;cursor:zoom-in;position:relative;box-shadow:var(--shadow)}
+  .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+  .shot:hover img{transform:scale(1.025)}
+  .shot .cap{position:absolute;left:14px;bottom:14px;background:rgba(20,24,36,.62);color:#fff;font-size:12.5px;padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
+  .strip{margin-top:18px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;box-shadow:var(--shadow)}
+  .strip img{width:100%}
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink)}
+  .pill b{color:var(--primary-deep)}
+  .pill .sw{width:14px;height:14px;border-radius:4px;flex:none}
+
+  /* 截图 */
+  .app-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .app-shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);cursor:zoom-in}
+  .app-shot img{width:100%}
+  .app-shot .cap{padding:12px 18px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+  .app-shot .cap b{color:var(--ink);font-weight:600}
+
+  /* 插件 */
+  .plugins{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .plugin{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+  .plugin .top{display:flex;align-items:center;gap:10px}
+  .plugin .mono{width:36px;height:36px;border-radius:11px;background:var(--surface-2);color:var(--primary-deep);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+  .plugin .name{font-weight:700;font-size:15px}
+  .plugin .ver{margin-left:auto;font-size:11.5px;color:var(--ink-2);background:var(--surface-3);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .plugin .desc{color:var(--ink-2);font-size:13.5px;line-height:1.55}
+  .plugin .tags{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+  .tag{font-size:11.5px;border-radius:999px;padding:2px 10px;background:var(--surface-2);color:var(--primary-deep)}
+  .tag.plain{background:var(--surface-3);color:var(--ink-2)}
+
+  /* 地点 */
+  .groups{display:flex;flex-wrap:wrap;gap:10px}
+  .group{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px}
+  .group b{color:var(--primary-deep);font-variant-numeric:tabular-nums}
+  .stats{display:flex;gap:32px;flex-wrap:wrap;margin:0 0 20px}
+  .stat b{display:block;font-size:30px;line-height:1.2;font-weight:800;color:var(--primary-deep);font-variant-numeric:tabular-nums}
+  .stat span{font-size:13px;color:var(--ink-2)}
+
+  /* 表格 / 代码 */
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  th{color:var(--ink-2);font-weight:600;font-size:13px}
+  tr:last-child td{border-bottom:0}
+  code{font-family:var(--mono);background:var(--surface-3);border-radius:6px;padding:1px 6px;font-size:12.5px;color:#B0365A}
+  pre{background:#171C2B;color:#E4E9FA;border-radius:14px;padding:16px 18px;overflow:auto;font-size:12.5px;line-height:1.6;font-family:var(--mono);margin:10px 0 12px}
+  pre code{background:none;color:inherit;padding:0}
+  .note{background:#FFF8E6;border:1px solid #FFE2A8;border-radius:12px;padding:12px 16px;font-size:13.5px;color:#7A5E1B;margin:14px 0 0}
+  .ok{background:#EAF7EF;border:1px solid #BFE6CC;border-radius:12px;padding:12px 16px;font-size:13.5px;color:#1E7A48;margin:14px 0 0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 0}
+  .step{background:var(--surface-3);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--ink-2)}
+  .step b{display:block;color:var(--ink);margin-bottom:4px;font-size:14px}
+  h3{font-size:16px;margin:22px 0 6px}
+  .spec p{font-size:14.5px;color:var(--ink-2);margin:0 0 8px}
+  .spec p b{color:var(--ink)}
+
+  footer{margin-top:64px;padding:28px 0 44px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px;text-align:center}
+  footer a{color:var(--ink-2)}
+
+  /* 大图查看 */
+  dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1500px);max-height:94vh;cursor:zoom-out}
+  dialog.lightbox::backdrop{background:rgba(12,16,28,.82);backdrop-filter:blur(6px)}
+  dialog.lightbox img{max-width:100%;max-height:90vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  dialog.lightbox .cap{color:#fff;text-align:center;font-size:13px;margin-top:10px;opacity:.85}
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:30px;padding-top:36px}
+    h1{font-size:36px}
+    .nav-links{display:none}
+    .grid-3{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .float-card{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    h1{font-size:30px}
+    h2{font-size:24px}
+    .grid-3,.grid-2,.shots,.app-shots{grid-template-columns:1fr}
+    .nav-cta .btn.tonal{display:none}
+    .hero-actions .btn{flex:1 1 auto;justify-content:center}
+    section{padding-top:40px}
+    .card{padding:20px}
+    .float-card{display:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">🗻</div>
-    <div><h1>实时壁纸 · Live Wallpaper</h1><div class="sub">把全球免费直播摄像头做成你的桌面壁纸 · 无广告 · 免费开源</div></div>
-  </header>
 
-  <div class="card">
-    <h2>下载</h2>
-    <p>单文件 exe，双击即用，无需安装 Python 或任何依赖。支持 Windows 10/11。</p>
-    <p><a class="btn" href="https://github.com/njbhvvcvc/live-wallpaper/releases/latest">下载最新版 exe</a>
-       <a class="btn ghost" href="https://github.com/njbhvvcvc/live-wallpaper">GitHub 仓库</a></p>
-    <p class="note">软件内置更新检查：打开时自动核对 <code>config/version.json</code>，有新版本会在托盘提示，无需来网页查看。</p>
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#637DFF"/><stop offset="1" stop-color="#3B4FD8"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="60" fill="url(#lg)"/><path d="M36 196 L118 74 L166 142 L186 114 L226 196 Z" fill="#fff"/><path d="M92 118 L118 74 L144 118 L132 110 L122 124 L112 108 L102 122 Z" fill="#4F6BED"/><rect x="58" y="208" width="140" height="12" rx="6" fill="#fff" opacity=".6"/><rect x="88" y="228" width="80" height="10" rx="5" fill="#fff" opacity=".4"/></svg>
+      <span>实时壁纸</span>
+    </a>
+    <div class="nav-links">
+      <a href="#look">效果</a>
+      <a href="#widgets">小组件</a>
+      <a href="#app">界面</a>
+      <a href="#plugins">插件</a>
+      <a href="#spec">接入规范</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn tonal small" href="https://github.com/njbhvvcvc/live-wallpaper" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn primary small" id="nav-download" href="https://github.com/njbhvvcvc/live-wallpaper/releases/latest/download/LiveWallpaper.exe">下载 exe</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <!-- 首屏 -->
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span id="ver-badge">v1.3.0</span> · Windows 10 / 11 · 免费开源</span>
+      <h1>把全球 <em>66 个免费摄像头</em>，变成你的桌面壁纸</h1>
+      <p class="lead">实时壁纸把各地公开摄像头的快照做成可切换的桌面壁纸，还能在照片上叠一层自由画布：天气、日历、诗句、时钟、倒计时……小组件会跟着背景明暗自动换色，做半透明玻璃或手绘简笔画。</p>
+      <div class="hero-actions">
+        <a class="btn primary" id="hero-download" href="https://github.com/njbhvvcvc/live-wallpaper/releases/latest/download/LiveWallpaper.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          下载最新版 exe
+        </a>
+        <a class="btn tonal" href="#look">先看效果</a>
+      </div>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg><span id="meta-size">单文件 24.8 MB · 免安装</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>内置更新检查</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z"/></svg>公开免费源 · 无需登录</span>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <div class="frame" data-full="assets/demo-snow-glass.jpg" data-cap="画布模式 · 半透明玻璃小组件（真实引擎渲染）">
+        <img src="assets/demo-snow-glass.jpg" alt="画布模式演示：雪山上叠加半透明天气、时钟、日历、倒计时、诗句与文字小组件" fetchpriority="high">
+      </div>
+      <div class="cap">画布模式 · 半透明小组件</div>
+      <div class="float-card">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>精确到秒</b><small>倒计时 / 时钟每秒静默刷新</small></div>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>66 个地点 · 8 个分组</h2>
-    <div class="grid" id="groups"></div>
-    <p style="margin-top:14px;color:var(--muted);font-size:13px">全部为公开免费摄像头快照，每 20–120 秒自动刷新。完整清单见 <a href="config/sources.json">config/sources.json</a>。</p>
-  </div>
+  <!-- 特性 -->
+  <section id="features">
+    <div class="grid-3">
+      <div class="card feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>66 个地点 · 8 个分组</h3>
+        <p>富士山、东京、京都、伦敦、阿尔卑斯、美国国家公园……全部是公开免费快照，每 20–120 秒自动更新。</p>
+      </div>
+      <div class="card feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+        <h3>自由画布</h3>
+        <p>摄像头是真正的图层：拖拽、缩放、吸附、透明度、层级、按时段显示。内置 7 个插件，每个 20 种风格。</p>
+      </div>
+      <div class="card feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c4-9 12-9 16 0"/><path d="M4 12c4-7 12-7 16 0" opacity=".55"/></svg></div>
+        <h3>为照片背景而生的小组件</h3>
+        <p>半透明玻璃、手绘简笔画、纯字三族风格；文字和线条深浅随图层下方的画面自动取白或墨色。</p>
+      </div>
+      <div class="card feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></div>
+        <h3>插件市场</h3>
+        <p>时钟、倒计时等插件按需下载，可删除、有新版本时一键更新；不用重装软件。</p>
+      </div>
+      <div class="card feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>按秒走时的倒计时</h3>
+        <p>倒计时 / 时钟可以精确到秒：后台抓图不挡走秒，贴着整秒静默换图，桌面不闪、不抢焦点。</p>
+      </div>
+      <div class="card feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg></div>
+        <h3>订阅更新</h3>
+        <p>地点清单、软件版本、插件目录都放在这个网页上，软件启动时自动检查，新增地点不用更新 exe。</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>订阅源更新（无需重装软件）</h2>
-    <p>直播源清单、软件版本与插件目录都放在这个网页上，软件启动时自动检查：</p>
-    <table>
-      <tr><th>用途</th><th>文件</th></tr>
-      <tr><td>新增/删除/改名地点</td><td><a href="config/sources.json">config/sources.json</a></td></tr>
-      <tr><td>软件版本与下载地址</td><td><a href="config/version.json">config/version.json</a></td></tr>
-      <tr><td>插件市场目录（按需下载插件）</td><td><a href="config/plugins.json">config/plugins.json</a></td></tr>
-    </table>
-    <p class="ok">提交新的源清单后，用户无需更新 exe：软件下次启动自动下载新地点预览并出现在列表里。新增插件也只需在 <code>config/plugins/</code> 放文件并在目录里登记。</p>
-  </div>
+  <!-- 效果 -->
+  <section id="look">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>真实渲染</span>
+      <h2>同一套布局，夜里和白天都看得清</h2>
+      <p>下面四张都是引擎真实合成的壁纸（1920×1080 缩小展示）：深色夜景上半透明玻璃自动变暗、文字取白色；亮色雪景上玻璃变成奶白、文字换成墨色。简笔画风格则只留手绘线条，几乎不挡画面。</p>
+    </div>
+    <div class="shots">
+      <div class="shot" data-full="assets/demo-night-glass.jpg" data-cap="夜景 · 半透明玻璃：暗底玻璃 + 白字">
+        <img src="assets/demo-night-glass.jpg" alt="夜景上的半透明小组件" loading="lazy">
+        <span class="cap">夜景 · 半透明玻璃</span>
+      </div>
+      <div class="shot" data-full="assets/demo-night-sketch.jpg" data-cap="夜景 · 简笔画：手绘线框 + 柔和暗影">
+        <img src="assets/demo-night-sketch.jpg" alt="夜景上的简笔画小组件" loading="lazy">
+        <span class="cap">夜景 · 简笔画</span>
+      </div>
+      <div class="shot" data-full="assets/demo-snow-glass.jpg" data-cap="雪景 · 半透明玻璃：亮底自动切奶白 + 墨色字">
+        <img src="assets/demo-snow-glass.jpg" alt="雪景上的半透明小组件" loading="lazy">
+        <span class="cap">雪景 · 半透明玻璃</span>
+      </div>
+      <div class="shot" data-full="assets/demo-snow-sketch.jpg" data-cap="雪景 · 简笔画：墨色手绘线条 + 白色柔光">
+        <img src="assets/demo-snow-sketch.jpg" alt="雪景上的简笔画小组件" loading="lazy">
+        <span class="cap">雪景 · 简笔画</span>
+      </div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>给 AI 的源接入规范</h2>
-    <p>想让 AI 帮你加新摄像头源？把下面这段规范发给它即可（完整版见 <a href="docs/SOURCE_SPEC.md">docs/SOURCE_SPEC.md</a>）。</p>
-    <h3>简而言之</h3>
-    <p>在 <code>config/sources.json</code> 的 <code>sources</code> 数组追加一条：必填 <code>id</code>（唯一英文标识）、<code>name</code>（显示名）、<code>group</code>（分组）、<code>kind</code>（<code>direct</code> 图片直链 / <code>fujiyama</code> / <code>wn_ts</code> / <code>wn_page</code>）。<code>direct</code> 还需 <code>url</code>，可选 <code>referer</code>、<code>interval</code>、<code>lat</code>/<code>lon</code>、<code>res</code>。</p>
-    <h3>提交前验证</h3>
-    <p>① GET 返回图片（JPG/PNG/WebP 文件头）；② 间隔 1–2 分钟抓两次确认图片会更新；③ 免费无需登录；④ 新域名需加入 Cloudflare Pages 加速函数的 <code>ALLOWED_HOSTS</code> 白名单并重新部署。</p>
-    <h3>给 AI 的提示词模板</h3>
-    <pre id="prompt">请帮我在 live-wallpaper 项目的 config/sources.json 里新增一个摄像头直播源。
+  <!-- 小组件 -->
+  <section id="widgets">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>v1.3 新小组件</span>
+      <h2>背景自适应：半透明，或者简笔画</h2>
+      <p>每个小组件都有 20 种风格，分成三族。插件声明 <code>adaptive = True</code> 后，引擎把图层正下方的画面截给插件，按这块画面的平均亮度自动选配色——不用你手动调深浅。</p>
+    </div>
+    <div class="pill-row">
+      <span class="pill"><span class="sw" style="background:#4F6BED"></span><b>半透明</b> 自适应 / 轻纱黑 / 靛蓝 / 毛玻璃 / 胶囊 / 渐隐</span>
+      <span class="pill"><span class="sw" style="background:#1F2430;border:2px solid #fff;box-shadow:0 0 0 1px #1F2430"></span><b>简笔画</b> 线框 / 左线 / 顶线 / 角标 / 虚线框 / 手绘圆圈</span>
+      <span class="pill"><span class="sw" style="background:linear-gradient(135deg,#fff 50%,#1F2430 50%)"></span><b>纯字</b> 直接压在照片上，带柔和投影 / 白晕</span>
+    </div>
+    <div class="grid-2">
+      <div class="card" style="padding:18px">
+        <h3 style="margin-top:0">半透明 · 毛玻璃</h3>
+        <p style="margin:0 0 12px;color:var(--ink-2);font-size:14px">深色画面用暗玻璃 + 白字；亮色画面用奶白玻璃 + 墨色字。毛玻璃风格会把下方画面模糊后垫底。</p>
+        <div class="strip" data-full="assets/styles-glass.jpg" data-cap="半透明 / 毛玻璃家族（夜间河口湖实景）"><img src="assets/styles-glass.jpg" alt="半透明风格家族展示" loading="lazy"></div>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="margin-top:0">简笔画</h3>
+        <p style="margin:0 0 12px;color:var(--ink-2);font-size:14px">3 倍超采样手绘单线：线框、左线、角标、虚线框、手绘圆圈、引号、下划线，配单线天气图标。</p>
+        <div class="strip" data-full="assets/styles-sketch.jpg" data-cap="简笔画家族（白天雪山实景）"><img src="assets/styles-sketch.jpg" alt="简笔画风格家族展示" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 应用界面 -->
+  <section id="app">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>界面</span>
+      <h2>控制面板、画布编辑器、插件市场</h2>
+      <p>FlClash 风格界面：浅灰蓝底 + 靛蓝主色。左边挑地点，右边看预览；画布编辑器里拖拖拽拽就能排好小组件，每次改动自动保存并立刻重合成壁纸。</p>
+    </div>
+    <div class="app-shots">
+      <div class="app-shot" data-full="assets/panel.png" data-cap="控制面板：地点列表、实时预览、本地与直播地天气">
+        <img src="assets/panel.png" alt="实时壁纸控制面板" loading="lazy">
+        <div class="cap"><b>控制面板</b><span>地点列表 · 实时预览 · 天气</span></div>
+      </div>
+      <div class="app-shot" data-full="assets/editor-weather.png" data-cap="画布编辑器：选中天气图层，右侧 20 种风格缩略图（用图层正下方的画面做底）">
+        <img src="assets/editor-weather.png" alt="画布编辑器，选中天气图层" loading="lazy">
+        <div class="cap"><b>画布编辑器</b><span>图层 · 位置大小 · 20 种风格缩略图</span></div>
+      </div>
+      <div class="app-shot" data-full="assets/editor-quote.png" data-cap="画布编辑器：诗句图层的 20 种风格与时段 / 内容设置">
+        <img src="assets/editor-quote.png" alt="画布编辑器，选中诗句图层" loading="lazy">
+        <div class="cap"><b>风格与设置</b><span>时段 · 内容 · 联网获取</span></div>
+      </div>
+      <div class="app-shot" data-full="assets/market.png" data-cap="插件市场：按需下载、删除、有新版本时一键更新">
+        <img src="assets/market.png" alt="插件市场" loading="lazy">
+        <div class="cap"><b>插件市场</b><span>下载 · 删除 · 更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 插件 -->
+  <section id="plugins">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>插件</span>
+      <h2>内置 7 个，插件市场还能再加</h2>
+      <p>每个插件就是一个 <code>.py</code> 文件、一个画布图层、20 种风格。目录实时读取 <a href="config/plugins.json">config/plugins.json</a>。</p>
+    </div>
+    <div class="plugins" id="plugin-list">
+      <div class="plugin"><div class="top"><div class="mono">时</div><div class="name">时钟</div><span class="ver">v2.0</span></div><div class="desc">数字时钟（时:分:秒 + 日期）</div></div>
+      <div class="plugin"><div class="top"><div class="mono">倒</div><div class="name">倒计时</div><span class="ver">v2.0</span></div><div class="desc">距离目标日期还有多久（支持已过去）</div></div>
+    </div>
+  </section>
+
+  <!-- 地点 -->
+  <section id="sources">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>直播源</span>
+      <h2>66 个地点 · 8 个分组</h2>
+      <p>全部为公开免费摄像头快照，无需登录、无需 API Key。完整清单见 <a href="config/sources.json">config/sources.json</a>。</p>
+    </div>
+    <div class="stats" id="src-stats">
+      <div class="stat"><b>66</b><span>个地点</span></div>
+      <div class="stat"><b>8</b><span>个分组</span></div>
+      <div class="stat"><b>20–120<small style="font-size:14px;font-weight:600"> 秒</small></b><span>自动刷新间隔</span></div>
+    </div>
+    <div class="groups" id="groups">
+      <span class="group">富士山 <b>19</b></span><span class="group">东京 <b>6</b></span><span class="group">横滨・镰仓 <b>4</b></span><span class="group">京都・大阪 <b>5</b></span><span class="group">其他城市 <b>6</b></span><span class="group">伦敦 <b>5</b></span><span class="group">欧洲 <b>6</b></span><span class="group">美国・加拿大 <b>15</b></span>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section id="subscribe">
+    <div class="card">
+      <h2 style="font-size:22px;margin-top:0">订阅源更新（无需重装软件）</h2>
+      <p style="color:var(--ink-2);margin:0 0 14px;font-size:14.5px">直播源清单、软件版本与插件目录都放在这个网页上，软件启动时自动检查：</p>
+      <table>
+        <tr><th>用途</th><th>文件</th></tr>
+        <tr><td>新增 / 删除 / 改名地点</td><td><a href="config/sources.json">config/sources.json</a></td></tr>
+        <tr><td>软件版本、下载地址与更新日志</td><td><a href="config/version.json">config/version.json</a></td></tr>
+        <tr><td>插件市场目录（按需下载插件）</td><td><a href="config/plugins.json">config/plugins.json</a></td></tr>
+      </table>
+      <p class="ok">提交新的源清单后，用户无需更新 exe：软件下次启动自动下载新地点预览并出现在列表里。新增插件也只需在 <code>config/plugins/</code> 放文件并在目录里登记。</p>
+      <div class="note" id="changelog" hidden></div>
+    </div>
+  </section>
+
+  <!-- 接入规范 -->
+  <section id="spec">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>给 AI / 维护者</span>
+      <h2>接入规范</h2>
+      <p>想让 AI 帮你加摄像头源或写插件？把对应那段规范发给它即可。完整版见 <a href="docs/SOURCE_SPEC.md">docs/SOURCE_SPEC.md</a> 与 <a href="docs/PLUGIN_SPEC.md">docs/PLUGIN_SPEC.md</a>。</p>
+    </div>
+
+    <div class="card spec" style="margin-bottom:18px">
+      <h2 style="font-size:22px;margin:0 0 4px">源接入规范</h2>
+      <p>在 <code>config/sources.json</code> 的 <code>sources</code> 数组追加一条：必填 <code>id</code>（唯一英文标识）、<code>name</code>（显示名）、<code>group</code>（分组）、<code>kind</code>（<code>direct</code> 图片直链 / <code>fujiyama</code> / <code>wn_ts</code> / <code>wn_page</code>）。<code>direct</code> 还需 <code>url</code>，可选 <code>referer</code>、<code>interval</code>、<code>lat</code>/<code>lon</code>、<code>res</code>。</p>
+      <div class="steps">
+        <div class="step"><b>① 能拿到图</b>GET 返回 JPG / PNG / WebP（看文件头）</div>
+        <div class="step"><b>② 会更新</b>间隔 1–2 分钟抓两次，确认内容变了</div>
+        <div class="step"><b>③ 合法免费</b>公开、免费、无需登录；新域名加进 Cloudflare Pages 函数的 <code>ALLOWED_HOSTS</code> 白名单</div>
+      </div>
+      <h3>给 AI 的提示词模板</h3>
+      <pre id="prompt1">请帮我在 live-wallpaper 项目的 config/sources.json 里新增一个摄像头直播源。
 要求：免费公开、无需登录、返回 JPG/PNG/WebP 静态图片、图片会随时间更新。
 请按 docs/SOURCE_SPEC.md 的字段规范追加一条记录，填好 id/name/group/kind/url/interval/lat/lon，
 并验证图片可访问且会更新。如果是新域名，同时更新 cf-pages/functions/img.js 的白名单。</pre>
-    <button class="btn ghost" onclick="copyPrompt()">复制提示词</button>
-  </div>
+      <button class="btn tonal small" onclick="copyPrompt('prompt1', this)">复制提示词</button>
+    </div>
 
-  <div class="card">
-    <h2>给 AI 的插件规范（新增画布图层）</h2>
-    <p>插件 = 画布里的一个图层（单个 <code>.py</code> 文件）。放到 <code>config/plugins/</code> 并在 <code>config/plugins.json</code> 登记，用户在「插件市场」点下载即可用，无需改软件。完整版见 <a href="docs/PLUGIN_SPEC.md">docs/PLUGIN_SPEC.md</a>，示例见 <a href="config/plugins/clock.py">config/plugins/clock.py</a>（时钟）和 <a href="config/plugins/countdown.py">config/plugins/countdown.py</a>（倒计时，带定时刷新）。</p>
-    <h3>简而言之</h3>
-    <p>导出 <code>PLUGIN</code> 字典 + <code>PluginClass</code> 类；<code>render(layer, size, config)</code> 返回尺寸为 <code>size</code> 的 RGBA 图；用 <code>kawaii as K</code> 的 <code>widget_card / font / draw_text / scale_k</code>；<code>settings_schema()</code> 声明可调设置；20 种肉眼可辨风格；只依赖 PIL / kawaii / plugin_core / 标准库，不要 numpy，<code>render()</code> 里不联网。</p>
-    <h3>提交前验证</h3>
-    <p>① 用 <code>plugin_core.PluginManager(ctx).load_file(path)</code> 能加载；② 20 种风格都能渲染且 <code>ERROR_LOG</code> 无报错；③ 不同图层尺寸下文字不溢出；④ 没有第三方依赖。</p>
-    <h3>给 AI 的提示词模板</h3>
-    <pre id="prompt2">请为 live-wallpaper 项目写一个新插件（画布图层），id 用英文小写加下划线。
-按 docs/PLUGIN_SPEC.md 的单文件规范实现：导出 PLUGIN 字典和 PluginClass，render(layer, size, config) 返回 RGBA 图，
-提供 20 种肉眼可辨的风格，settings_schema() 声明可调设置，字号随图层尺寸缩放。
-只使用 PIL / kawaii / plugin_core / 标准库（不要 numpy，render 里不要联网）。
+    <div class="card spec">
+      <h2 style="font-size:22px;margin:0 0 4px">插件规范（新增画布图层）</h2>
+      <p>插件 = 画布里的一个图层（单个 <code>.py</code> 文件）。放到 <code>config/plugins/</code> 并在 <code>config/plugins.json</code> 登记，用户在「插件市场」点下载即可用，无需改软件。示例见 <a href="config/plugins/clock.py">clock.py</a>（时钟）和 <a href="config/plugins/countdown.py">countdown.py</a>（倒计时，带定时刷新）。</p>
+      <p><b>基础：</b>导出 <code>PLUGIN</code> 字典 + <code>PluginClass</code> 类；<code>render(layer, size, config)</code> 返回尺寸为 <code>size</code> 的 RGBA 图；<code>settings_schema()</code> 声明可调设置；20 种肉眼可辨风格；只依赖 PIL / kawaii / plugin_core / 标准库，不要 numpy，<code>render()</code> 里不联网。</p>
+      <p><b>v1.3 背景自适应：</b>类属性 <code>adaptive = True</code> —— 引擎会把图层正下方的画面（<code>layer._backdrop</code>，PIL RGB）传给插件，并按位置缓存；<code>backdrop_styles = (…)</code> 里的风格还会拿到模糊后的底图做毛玻璃。用 <code>K.widget_skin(w, h, kind, accent, glow, backdrop, k=k, scrim=None)</code> 一次拿到画好的底图和配色：<code>fg / fg2</code> 文字色、<code>ink</code> 线条色、<code>shadow</code>（<code>"dark"</code> / <code>"light"</code> / <code>None</code>）、<code>photo</code>（字直接压在照片上）、<code>line</code>（线宽）、<code>glass</code>（有没有半透明底子）。</p>
+      <p><b>卡片种类 <code>kind</code>：</b>半透明 <code>auto</code>（按亮度自动暗 / 亮）/ <code>smoke</code> 轻纱黑 / <code>indigo</code> 靛蓝 / <code>blur</code> 毛玻璃 / <code>veil</code> / <code>pill</code> 胶囊 / <code>scrim</code> 渐隐（<code>scrim="top|bottom|left|right"</code>）；简笔画 <code>line</code> 线框 / <code>corners</code> 角标 / <code>dash</code> 虚线框 / <code>bar</code> 左线 / <code>topline</code> 顶线；纯字 <code>None</code>；以及实底 <code>glass / dark / primary / gradient / paper</code>。</p>
+      <p><b>配套工具：</b><code>K.draw_text(d, xy, s, f, fill, anchor, shadow=sk.shadow)</code> 自动加柔和投影 / 白晕；<code>K.sketch_rect / sketch_circle / sketch_underline / sketch_quotes / sketch_corners</code> 手绘线条；<code>K.icon(name, size, color)</code> 单线图标 + <code>K.paste_icon(card, ic, xy, halo=sk.photo, light=sk.dark)</code>；<code>tick_for(self, config, layer=None)</code> 返回 <code>"second"</code> / <code>"minute"</code> 让引擎定时重合成。</p>
+      <h3>提交前验证</h3>
+      <div class="steps">
+        <div class="step"><b>① 能加载</b><code>PluginManager(ctx).load_file(path)</code> 返回的实例 id / name / styles 正确</div>
+        <div class="step"><b>② 全风格可渲染</b>20 种风格 × 深 / 浅背景都渲染，<code>ERROR_LOG</code> 无报错</div>
+        <div class="step"><b>③ 不挑尺寸</b>200×80 到 800×400 文字不溢出、不重叠；无第三方依赖</div>
+      </div>
+      <h3>给 AI 的提示词模板</h3>
+      <pre id="prompt2">请为 live-wallpaper 项目写一个新插件 <名称>（id=<英文id>）：
+按 docs/PLUGIN_SPEC.md 的单文件规范实现，导出 PLUGIN 字典和 PluginClass，
+render(layer, size, config) 返回 RGBA 图，提供 20 种肉眼可辨的风格，
+settings_schema() 声明可调设置，字号随图层尺寸缩放（K.scale_k）。
+声明 adaptive = True，用 K.widget_skin(...) 取随背景明暗自动切换的配色，
+风格至少覆盖半透明（auto / smoke / indigo / blur / scrim）和简笔画（line / bar / corners）两族。
+只使用 PIL / kawaii / plugin_core / 标准库（不要 numpy，render 不联网）。
 把文件放到 config/plugins/&lt;id&gt;.py，并在 config/plugins.json 里登记。</pre>
-    <button class="btn ghost" onclick="copyPrompt('prompt2')">复制提示词</button>
-  </div>
+      <button class="btn tonal small" onclick="copyPrompt('prompt2', this)">复制提示词</button>
+    </div>
+  </section>
 
-  <footer>实时壁纸 · 免费公开源聚合 · 数据来自各摄像头站点的公开快照</footer>
+  <footer>
+    实时壁纸 · Live Wallpaper · 免费公开源聚合 · 数据来自各摄像头站点的公开快照<br>
+    <a href="https://github.com/njbhvvcvc/live-wallpaper" target="_blank" rel="noopener">GitHub 仓库</a> ·
+    <a href="https://github.com/njbhvvcvc/live-wallpaper/releases" target="_blank" rel="noopener">全部版本</a> ·
+    <a href="config/version.json">version.json</a>
+  </footer>
 </div>
+
+<dialog class="lightbox" id="lightbox">
+  <img id="lb-img" alt="">
+  <div class="cap" id="lb-cap"></div>
+</dialog>
+
 <script>
-const groups = ["富士山","东京","横滨・镰仓","京都・大阪","其他城市","伦敦","欧洲","美国・加拿大"];
-document.getElementById('groups').innerHTML = groups.map(g=>`<span class="tag">${g}</span>`).join('');
-function copyPrompt(id){const t=document.getElementById(id||'prompt').textContent;navigator.clipboard.writeText(t).then(()=>alert('已复制提示词'));}
-fetch('config/sources.json').then(r=>r.json()).then(d=>{
-  const set=new Set(d.sources.map(s=>s.group));
-  document.getElementById('groups').innerHTML=[...set].map(g=>`<span class="tag">${g}</span>`).join('');
-}).catch(()=>{});
+(function(){
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function(){ nav.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+
+  // 大图查看
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  document.querySelectorAll('[data-full]').forEach(function(el){
+    el.addEventListener('click', function(){
+      lbImg.src = el.getAttribute('data-full');
+      lbCap.textContent = el.getAttribute('data-cap') || '';
+      if (lb.showModal) lb.showModal(); else window.open(el.getAttribute('data-full'), '_blank');
+    });
+  });
+  lb.addEventListener('click', function(){ lb.close(); });
+
+  // 提示词复制
+  window.copyPrompt = function(id, btn){
+    var t = document.getElementById(id).textContent;
+    var done = function(){ if(!btn) return; var o = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = o; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ fallback(t); done(); });
+    else { fallback(t); done(); }
+  };
+  function fallback(t){
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} ta.remove();
+  }
+
+  // 版本信息
+  fetch('config/version.json').then(function(r){ return r.json(); }).then(function(v){
+    if (!v || !v.version) return;
+    document.getElementById('ver-badge').textContent = 'v' + v.version;
+    if (v.size_mb) document.getElementById('meta-size').textContent = '单文件 ' + v.size_mb + ' MB · 免安装';
+    if (v.download) {
+      document.getElementById('hero-download').href = v.download;
+      document.getElementById('nav-download').href = v.download;
+    }
+    if (v.changelog && v.changelog.length) {
+      var el = document.getElementById('changelog');
+      el.hidden = false;
+      el.innerHTML = '<b>v' + v.version + ' 更新内容</b><br>' + v.changelog.map(function(s){ return '· ' + s.replace(/</g,'&lt;'); }).join('<br>');
+    }
+  }).catch(function(){});
+
+  // 插件列表
+  fetch('config/plugins.json').then(function(r){ return r.json(); }).then(function(d){
+    var list = d.plugins || [];
+    if (!list.length) return;
+    var box = document.getElementById('plugin-list');
+    box.innerHTML = list.map(function(p){
+      var builtin = p.builtin || !p.file;
+      var tags = '<span class="tag' + (builtin ? ' plain' : '') + '">' + (builtin ? '内置' : '插件市场') + '</span>' +
+                 (p.group ? '<span class="tag plain">' + esc(p.group) + '</span>' : '');
+      return '<div class="plugin"><div class="top"><div class="mono">' + esc((p.name || p.id || '?').slice(0,1)) + '</div>' +
+             '<div class="name">' + esc(p.name || p.id) + '</div>' +
+             (p.version ? '<span class="ver">v' + esc(p.version) + '</span>' : '') + '</div>' +
+             '<div class="desc">' + esc(p.description || '') + '</div><div class="tags">' + tags + '</div></div>';
+    }).join('');
+  }).catch(function(){});
+
+  // 分组统计
+  fetch('config/sources.json').then(function(r){ return r.json(); }).then(function(d){
+    var src = d.sources || [];
+    if (!src.length) return;
+    var counts = {}, order = [];
+    src.forEach(function(s){ var g = s.group || '其他'; if (!(g in counts)) { counts[g] = 0; order.push(g); } counts[g]++; });
+    document.getElementById('groups').innerHTML = order.map(function(g){
+      return '<span class="group">' + esc(g) + ' <b>' + counts[g] + '</b></span>';
+    }).join('');
+    var stats = document.getElementById('src-stats');
+    if (stats) stats.firstElementChild.innerHTML = '<b>' + src.length + '</b><span>个地点</span>';
+    var h2 = document.querySelector('#sources h2');
+    if (h2) h2.textContent = src.length + ' 个地点 · ' + order.length + ' 个分组';
+  }).catch(function(){});
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+})();
 </script>
 </body>
 </html>
